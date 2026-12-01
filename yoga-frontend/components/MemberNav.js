@@ -15,7 +15,7 @@ export default function MemberNav({ approved }) {
     <nav className="flex gap-1 md:flex-col">
       {link("/dashboard", "Events")}
       {link("/messages", "Messages", approved)}
-      {link("/music", "Music", false)}
+      {link("/music", "Music", approved)}
     </nav>
   );
 }

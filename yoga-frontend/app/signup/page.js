@@ -67,7 +67,7 @@ export default function Signup() {
         {error && <p className="error">{error}</p>}
         <div className="grid gap-4 sm:grid-cols-3">
           <div><label className="label" htmlFor="fn">First name</label><input id="fn" required className="input" value={f.firstName} onChange={set("firstName")} /></div>
-          <div><label className="label" htmlFor="mn">Middle name</label><input id="mn" placeholder="Optional" className="input" value={f.middleName} onChange={set("middleName")} /></div>
+          <div><label className="label" htmlFor="mn">Middle name</label><input id="mn" className="input" value={f.middleName} onChange={set("middleName")} /></div>
           <div><label className="label" htmlFor="ln">Last name</label><input id="ln" required className="input" value={f.lastName} onChange={set("lastName")} /></div>
         </div>
         <div><label className="label" htmlFor="em">Email</label><input id="em" type="email" required className="input" value={f.email} onChange={set("email")} /></div>

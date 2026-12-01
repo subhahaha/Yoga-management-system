@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [["/admin", "Members"], ["/admin/events", "Events"], ["/admin/societies", "Societies"], ["/messages", "Chat"]];
+const links = [["/admin", "Members"], ["/admin/events", "Events"], ["/admin/societies", "Societies"], ["/messages", "Chat"], ["/music", "Music"]];
 
 export default function AdminNav() {
   const path = usePathname();

@@ -13,12 +13,13 @@ app.use("/api/societies", require("./routes/societyRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
 app.use("/api/events", require("./routes/eventRoutes"));
 app.use("/api/messages", require("./routes/messageRoutes"));
+app.use("/api/tracks", require("./routes/trackRoutes"));
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 
 // Central error handler (catches multer errors and async throws)
 app.use((err, req, res, next) => {
   console.error(err);
-  const isUploadError = err.name === "MulterError" || err.message?.startsWith("Photo must");
+  const isUploadError = err.name === "MulterError" || /^(Photo|Audio) must/.test(err.message || "");
   res.status(isUploadError ? 400 : 500).json({
     message: isUploadError ? err.message : "Something went wrong",
   });

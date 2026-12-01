@@ -20,6 +20,7 @@ function Chat({ ward }) {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [online, setOnline] = useState(false);
+  const [menuFor, setMenuFor] = useState(null); // id of the message whose options menu is open
   const socketRef = useRef(null);
   const listRef = useRef(null);
   const stick = useRef(true); // keep the view pinned to the newest message
@@ -47,6 +48,15 @@ function Chat({ ward }) {
     const el = listRef.current;
     if (el && stick.current) el.scrollTop = el.scrollHeight;
   }, [messages]);
+
+  useEffect(() => {
+    if (!menuFor) return;
+    const close = () => setMenuFor(null);
+    const esc = (e) => e.key === "Escape" && close();
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("click", close); document.removeEventListener("keydown", esc); };
+  }, [menuFor]);
 
   const onScroll = () => {
     const el = listRef.current;
@@ -97,7 +107,20 @@ function Chat({ ward }) {
                   <p className="whitespace-pre-wrap break-words">{m.text}</p>
                   <p className={`text-right text-xs ${mine ? "text-white/70" : "text-ink/50"}`}>{time(m.createdAt)}</p>
                 </div>
-                {isAdmin && <button onClick={() => del(m)} className="text-xs text-red-700 hover:underline" aria-label="Delete message">Delete</button>}
+                {isAdmin && (
+                  <div className="relative">
+                    <button onClick={(e) => { e.stopPropagation(); setMenuFor(menuFor === m._id ? null : m._id); }}
+                      aria-label="Message options" aria-haspopup="menu" aria-expanded={menuFor === m._id}
+                      className="rounded p-1 text-ink/50 hover:bg-mist hover:text-ink">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="12" cy="19" r="1.8" /></svg>
+                    </button>
+                    {menuFor === m._id && (
+                      <div role="menu" className={`absolute z-10 w-40 rounded-md border border-ink/10 bg-white py-1 shadow ${mine ? "left-0" : "right-0"} ${i >= messages.length - 2 ? "bottom-full mb-1" : "top-full mt-1"}`}>
+                        <button role="menuitem" onClick={() => { setMenuFor(null); del(m); }} className="block w-full px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50">Delete message</button>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           );
