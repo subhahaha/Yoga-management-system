@@ -2,6 +2,14 @@
 
 A community yoga management system. Yoga sessions are held every morning in different wards and societies, so each member's address decides which events and chat they see. New members sign up and wait for an admin to approve them before anything unlocks.
 
+## Screenshots
+
+<img src="docs/screenshots/login.png" alt="Login page" width="420">
+
+<img src="docs/screenshots/admin.png" alt="Admin Dashboard " width="800">
+
+<img src="docs/screenshots/user-message.png" alt="Kanban board with drag and drop" width="800">
+
 ## Features
 
 **Members**
@@ -122,6 +130,5 @@ The frontend expects the API at `http://localhost:5000`. To change that, create 
 - Password reset by email
 - Notifications for new events
 
-## Screenshots
 
-_Add screenshots of the signup page, the admin approval screen, the event feed and the chat here._
+
