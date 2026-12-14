@@ -68,10 +68,16 @@ exports.setStatus = async (req, res) => {
 
 // GET /api/admin/stats  (counts for the dashboard header)
 exports.stats = async (req, res) => {
+  // optional ?ward= and ?society= so the counts match the filtered member list
+  const match = { role: "member" };
+  if (req.query.ward) match.ward = Number(req.query.ward);
+  if (req.query.society && mongoose.isValidObjectId(req.query.society))
+    match.society = new mongoose.Types.ObjectId(req.query.society);
+
   const [byStatus, byWard] = await Promise.all([
-    User.aggregate([{ $match: { role: "member" } }, { $group: { _id: "$status", count: { $sum: 1 } } }]),
+    User.aggregate([{ $match: match }, { $group: { _id: "$status", count: { $sum: 1 } } }]),
     User.aggregate([
-      { $match: { role: "member", status: "approved" } },
+      { $match: { ...match, status: "approved" } },
       { $group: { _id: "$ward", count: { $sum: 1 } } },
       { $sort: { _id: 1 } },
     ]),
