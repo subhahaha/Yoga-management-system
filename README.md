@@ -123,12 +123,7 @@ The frontend expects the API at `http://localhost:5000`. To change that, create 
 - Role and approval status are read from the database on every request, so an admin's decision takes effect immediately.
 - Members only ever receive events and chat for their own ward and society. The server decides this, not the browser.
 
-## Possible next steps
 
-- Edit events after posting
-- Image support in events and chat
-- Password reset by email
-- Notifications for new events
 
 
 
