@@ -4,11 +4,11 @@ A community yoga management system. Yoga sessions are held every morning in diff
 
 ## Screenshots
 
-<img src="docs/screenshots/login.png" alt="Login page" width="420">
+<img src="docs/Screenshots/login.png" alt="Login page" width="420">
 
-<img src="docs/screenshots/admin.png" alt="Admin Dashboard " width="800">
+<img src="docs/Screenshots/admin.png" alt="Admin Dashboard " width="800">
 
-<img src="docs/screenshots/user-message.png" alt="Kanban board with drag and drop" width="800">
+<img src="docs/Screenshots/user-message.png" alt="User Message" width="800">
 
 ## Features
 
